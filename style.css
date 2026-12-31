@@ -27,6 +27,7 @@ p { max-width: 62ch; margin: 0 0 14px; }
 ul { max-width: 62ch; margin: 0 0 14px; padding-left: 1.2em; }
 li { margin-bottom: 8px; }
 .note { color: #c4c4c4; font-size: 16px; }
+.note a:not(:hover, :focus-visible) { color: inherit; text-decoration-thickness: 1px; }
 .line { max-width: 34ch; margin-bottom: 20px; font-size: 19px; line-height: 1.5; }
 .links li { margin: 0; }
 .links { width: fit-content; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 0; padding: 0; list-style: none; font-size: 19px; }
