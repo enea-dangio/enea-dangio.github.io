@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enea D'Angiò</title>
+<link rel="stylesheet" href="style.css?v=c96d8c">
+</head>
+<body>
+<div class="ground" aria-hidden="true"><canvas class="backdrop"></canvas></div>
+
+<header class="opening">
+  <div class="knot"></div>
+  <div class="intro">
+    <h1 data-quiet>Enea D'Angiò</h1>
+    <p data-quiet class="line">I study computer science in Trento, work as a freelance developer and love computer graphics.</p>
+    <ul data-quiet class="links">
+      <li><a href="https://github.com/Eneo-org">GitHub</a></li>
+      <li><a href="mailto:dangioenea@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/enea-d%E2%80%99angi%C3%B2-993ab0253/">LinkedIn</a></li>
+      <li><a href="enea-dangio-cv.pdf">CV</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- The boxes with data-picture are empty: backdrop.js draws the picture there, in the field. -->
+<main>
+  <section class="about">
+    <div data-quiet>
+      <h2>About</h2>
+      <p>Passionate Computer Science student with a strong analytical mindset and a disciplined approach to problem-solving. Former competitive swimmer ranked among the top 10 nationally in my age category, an experience that taught me perseverance, focus, and the value of consistent hard work, qualities I now apply to my studies and software projects.</p>
+    </div>
+    <div class="portrait" data-picture="portrait" role="img" aria-label="Portrait of Enea D'Angiò in profile, drawn with characters"></div>
+  </section>
+
+  <section>
+    <h2 data-quiet>Projects</h2>
+    <article>
+      <div data-quiet>
+        <h3>Pirate game in Rust</h3>
+        <p>The project of my Advanced Programming course. Six ships look for a treasure hidden in a sea of hexagons, and nobody steers them: each ship is a program that sees only part of the map, collects clues from the islands and has half a second to choose its next move.</p>
+        <p>Every group builds its own sea and its own ship. What holds them together is a protocol agreed by the whole class, so at the final fair our ship will sail in the seas of other groups, and their ships in ours.</p>
+        <p>I work on the protocol, on the hexagonal cells that the whole class shares, and on my group's sea and ship. I am also writing the program that draws the match.</p>
+        <p class="note">Rust, wgpu. In progress, until February 2027.</p>
+        <p class="go"><a href="https://github.com/SharedCode-UniTn-AP-2026">Shared code</a></p>
+      </div>
+    </article>
+    <article>
+      <div data-quiet>
+        <h3>Terrain generator</h3>
+        <p>Landscapes drawn in real time with OpenGL. The heights are several layers of Simplex noise added together, and a small panel changes their frequency, number and amplitude while the program runs. I made it to practise OpenGL.</p>
+        <p class="note">C++17, OpenGL, FastNoiseLite, Dear ImGui. 2026.</p>
+        <p class="go"><a href="https://github.com/Eneo-org/Terrain-generator-in-OpenGL">Code</a></p>
+      </div>
+      <button class="shot" data-picture="terrain" style="aspect-ratio: 640 / 367" aria-pressed="false" aria-label="Snowy mountains made by the terrain generator, drawn with characters. Show its colours"></button>
+    </article>
+    <article>
+      <div data-quiet>
+        <h3>Trento Partecipa</h3>
+        <p>A web app for participatory budgeting: citizens propose initiatives and vote on how to spend part of the city budget, and moderators follow every proposal from their own dashboard. A university project, made in three with Alessandro Mattarolo and Ivan Nedeljkovic.</p>
+        <p class="note">Vue 3, Node.js, Express, MySQL. 2026.</p>
+        <p class="go"><a href="https://github.com/Eneo-org/TrentoPartecipa">Code</a></p>
+      </div>
+      <button class="shot" data-picture="trento" style="aspect-ratio: 640 / 428" aria-pressed="false" aria-label="The home page of Trento Partecipa with an open vote, drawn with characters. Show its colours"></button>
+    </article>
+  </section>
+
+  <section>
+    <h2 data-quiet>Awards</h2>
+    <article>
+      <div data-quiet>
+        <h3>Engage 2 hackathon</h3>
+        <p>Third place in Zagreb, at a SESAR hackathon on air traffic management. An air traffic controller always has dozens of open tasks: our model looks at radar, flight plan and coordination data and guesses which one the controller is working on.</p>
+        <p>It had the best score on the leaderboard. We came third because every team had to present two models, and we presented only one.</p>
+        <p class="note">Python, gradient boosting. October 2026.</p>
+      </div>
+      <button class="shot" data-picture="leaderboard" style="aspect-ratio: 640 / 323" aria-pressed="true" aria-label="The top of the Kaggle leaderboard, drawn with characters: TheScaletters first with 0.925, then Team Soprano with 0.922 and Stools with 0.919. Show its colours"></button>
+    </article>
+  </section>
+
+  <section>
+    <h2 data-quiet>Work</h2>
+    <article>
+      <div data-quiet>
+        <h3>Coop Ethica</h3>
+        <p>Since March 2025 I have been the IT consultant of a non-profit social cooperative in Cassino. I am building two systems for it:</p>
+        <ul>
+          <li>a platform that shows social workers, in real time, which facilities have a free place for a minor. Today they find out by phone. It is not public yet.</li>
+          <li>an internal register of expenses, where the database itself decides who can read and change what. It will stay internal.</li>
+        </ul>
+        <p>I also look after its website.</p>
+        <p class="note">TypeScript, Fastify, Expo, React, MySQL, PostgreSQL, Docker.</p>
+        <p class="go"><a href="https://www.coopethica.com">coopethica.com</a></p>
+      </div>
+    </article>
+    <article>
+      <div data-quiet>
+        <h3>Freelance</h3>
+        <p>IT support and advice: hardware and software problems, business tools, cloud services, automation and backups.</p>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <article>
+      <div data-quiet>
+        <h2>Homelab</h2>
+        <p>My home server is a Huawei laptop with a couple of extra disks. It is always on, it runs Ubuntu and Docker, and it hosts a few services: Jellyfin for films and series, AdGuard Home to block ads at home, Firefly III to keep track of my expenses.</p>
+        <p>It has little memory, so heavy work goes to my desktop PC, which sleeps until it is needed. A sleeping PC can only be woken from inside the home network, and a VPN does not carry that signal. So when I connect from outside I go through the laptop: it wakes the PC, hands me over, and at the end of the day it puts it back to sleep.</p>
+      </div>
+      <button class="shot" data-picture="jellyfin" style="aspect-ratio: 640 / 528" aria-pressed="false" aria-label="A shelf of films on my Jellyfin, drawn with characters. Show its colours"></button>
+    </article>
+  </section>
+
+  <section>
+    <h2 data-quiet>Contact</h2>
+    <p data-quiet>Write to me at <a href="mailto:dangioenea@gmail.com">dangioenea@gmail.com</a>. I am also on <a href="https://github.com/Eneo-org">GitHub</a> and <a href="https://www.linkedin.com/in/enea-d%E2%80%99angi%C3%B2-993ab0253/">LinkedIn</a>.</p>
+  </section>
+</main>
+<!-- ?v= changes with the file: otherwise a browser may put together the new page and the old files it kept -->
+<script src="characters.js?v=a3e774"></script>
+<script src="knot.js?v=cfba0a"></script>
+<script src="pictures.js?v=be6daf"></script>
+<script src="backdrop.js?v=5cf0ef"></script>
+</body>
+</html>

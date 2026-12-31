@@ -1,0 +1,75 @@
+/* ProggyClean, only the letters of the name and of the titles; W, w and m are redrawn wider.
+   Copyright (c) 2004, 2005 Tristan Grimmer, MIT licence, see font-licences.txt: https://github.com/bluescan/proggyfonts */
+@font-face { font-family: Proggy; src: url(data:font/woff;base64,d09GRgABAAAAAAWEAAoAAAAAFGwAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADkAAABOiQtU1mNtYXAAAAHEAAAAawAAAJQChgPbZ2x5ZgAAAmwAAAKPAAAQ+OEt1/FoZWFkAAAA9AAAADYAAAA2A1qrZGhoZWEAAAEsAAAAHgAAACQKQgPeaG10eAAAAaAAAAAiAAAAdGmAE4Bsb2NhAAACMAAAADwAAAA8PCNASW1heHAAAAFMAAAAGAAAACAAMwBVbmFtZQAABPwAAABxAAAAlgmZGIFwb3N0AAAFcAAAABIAAAAgAAMAFQABAAAAAQAAUfvL4V8PPPUAAwgAAAAAALdnd4QAAAAA51vr6ACA/oAFAASAAAAAAwACAAAAAAAAeJxjYGRgYDnwz4GBgbWBoQFIMjAARVCALABWHwMsAAB4nGNgZGBgkGUIYRBlAAFGBjQAAA12AIl4nGNgYG5gnMDAysDAtIepi4GBoR9CMx5lMGJiAAEWTgaswDGnpJjBgUGB4RMHmM/KwNgAAHbwCLgAAAB4nGNuYGBgbgBBRiBmwIpZcYhDMCMDMpsFjxqYHABAGBtjAAB4nGNgYGBigAARBmYGRjDNwtAApGUYBIAiPAwKDOoMjgyuDB4MAQzhDKkM6Qz5DKUM5Qyf/v8HqoLIOkNlE4GymQxFENn/D//f/n/o/8H/+//v+L/p/8r/K/4v/7/0/5L/WmB7cAIAcpokTAAAAAAAAAAAGACBANIBRAGpAhwCfQK0Aw0DeQPABC0EhgT8BS8FdwXWBhMGNAaHBtoHFgddB6cH+ggeCHx4nKVXu3LUMBQ9sp1ZCASyGE8KCmaHgoKC2fF4UlBQUFBQUPBD+nEn6C1Z1uPK0URSYm2s89C9uoue8R4dBo4eJ7wB2DJPJ9MZV20ANw34ADH04pH5/HuMeMAnfMYXfMU3fMeMR/zAT/zCb/22q+g3wXyJ5mvQU+sXg+RZwHjinIE/wYyirZx34Cv82POGBrwjMXJMYpSnoE8JVkpDCZhLeKYxrtGToOJjk+Z/8BcYibqW5vD/ecBiJ7gb9SqV14bjqDiCzHHH0LK0XuSex2uOnYFuiPrWyOWoWxQXqG6mHNIUU661hoxieW7wq+k05nyzxugzFo7esAYawGvJ4CbNAON5Pk8mohfZE3/7lzHxCh/cUv3wBMk13Gu9+rpem0wzEXNkuM7gJQml0k86qj42InlLROai7FC+4XnPnfMDUuhLvN5Wnajm+l2OR4hTnQgjd0XtAyqH9zP19syp3DmFeUZhd2zadT544ku5z3pQ139tMMFBnkRNwUmIbeb+t8V+xIOUl4xgiDOOyC5y5xUDwrrPc1WMWIQu7EyXYr4NUIVZYhsRa8/oeOF0V3eLtekQ7W5kyIIIWd+To22XzWIP5wjX/g7WzdhmylWF0BexLXEF3GY9k+hRU9H5l9iyDENckmL7IYwMoc9lYuIWvJiurjnJS/zII7mqB7J34ndTZddi63DdqmAWbgpGihMqyly+qsX7Nk+lwpoCErdFlErDOUB3XfY3WFhRScdc7VsAgDuCOsl8OC2+mklVNC7f+akqBO5kNFQq0M1tWfpGMO3QWHFsI9SWaDnlx76FFc43ubwTRW8czSPwaCpcOT8sUYXbWVdgd1nbsikzGr8kclTaL0bPoP2K74dE+w8FzV23AHicLYq7CsJAFETPmk1hY2VllcI+D6KljUWaFCL5gQTCEogKeRT7904eHOZyZriA5U6AsUfgqmxuuKhtfuDEY/eQMyUNnoiKgY6RiZqverH2j2hlL+WHE54nvbblqxJvuWPWVusnIxE58X5Tbn8XrhIrAAAAeJxjYGaAAREgZmRAAwACMgAZAAA=) format("woff"); }
+
+* { box-sizing: border-box; }
+:root { --side: 6.5vw; }
+html { background: #000; }
+body { position: relative; margin: 0; color: #fff; font: 18px/1.6 system-ui, sans-serif; overflow-x: hidden; }
+canvas { display: block; width: 100%; height: 100%; }
+/* the signs pass behind the text too: a thin black edge around every letter keeps it readable */
+main, .intro { text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 5px #000; }
+.ground { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.backdrop { position: absolute; top: 0; left: 0; height: calc(100lvh + 480px); } /* taller than the window: see follow() in backdrop.js */
+.over-knot { cursor: grab; }
+.holding, .holding * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+
+.opening { position: relative; height: 100svh; min-height: 560px; touch-action: pan-y; }
+.knot { position: absolute; right: 0; top: 0; width: min(58vw, 112svh); height: 100%; }
+.intro { position: absolute; left: var(--side); top: 50%; width: 34vw; transform: translateY(-50%); }
+
+/* one pixel of the font is --px on screen: whole pixels keep it sharp */
+h1, h2 { width: fit-content; margin: 0 0 26px calc(var(--px) * -1); font: 400 calc(var(--px) * 16)/calc(var(--px) * 13) Proggy, monospace; white-space: nowrap; text-shadow: var(--px) 0 0 currentColor; }
+h1 { --px: 5px; }
+h2 { --px: 3px; letter-spacing: var(--px); }
+h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.3; }
+p { max-width: 62ch; margin: 0 0 14px; }
+ul { max-width: 62ch; margin: 0 0 14px; padding-left: 1.2em; }
+li { margin-bottom: 8px; }
+.note { color: #c4c4c4; font-size: 16px; }
+.line { max-width: 34ch; margin-bottom: 20px; font-size: 19px; line-height: 1.5; }
+.links li { margin: 0; }
+.links { width: fit-content; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 0; padding: 0; list-style: none; font-size: 19px; }
+.go a + a { margin-left: 18px; }
+a { color: #fff; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+a:hover, a:focus-visible { background: #fff; color: #000; outline: 5px solid #fff; text-decoration: none; }
+
+main { max-width: 1240px; margin: 0 var(--side); padding: 110px 0 140px; }
+section { margin-bottom: 130px; }
+section:last-child { margin-bottom: 0; }
+.about { display: grid; grid-template-columns: min(380px, 40vw) 1fr; gap: 4px; align-items: center; }
+/* on the left he looks to the right, towards the text; --mirrored is read by backdrop.js */
+.portrait { --mirrored: 1; order: -1; margin-left: -9%; aspect-ratio: 934 / 1170; }
+.shot { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.shot:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
+article { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(64px, 7vw, 110px); align-items: center; margin-bottom: 84px; }
+article:last-child, article p:last-child { margin-bottom: 0; }
+article > :only-child { grid-column: 1 / -1; }
+
+@media (min-width: 1800px) { h1 { --px: 7px; } h2 { --px: 4px; } }
+@media (max-width: 1180px) { h1 { --px: 4px; } }
+@media (max-width: 1000px) { h1 { --px: 3px; } h2 { --px: 2px; } }
+/* narrow or tall window: the knot above the name */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .knot { inset: 0 0 auto; width: 100%; height: calc(100svh - 230px); }
+  .intro { right: var(--side); width: auto; top: auto; bottom: 28px; transform: none; }
+  h1 { --px: 4px; margin-bottom: 14px; }
+  h2 { --px: 3px; }
+  .line { max-width: 40ch; margin-bottom: 14px; font-size: 17px; }
+  .links { gap: 10px 18px; font-size: 17px; }
+}
+/* small window: the projects in one column */
+@media (max-width: 760px) {
+  :root { --side: 20px; }
+  body { font-size: 17px; }
+  main { padding: 70px 0 90px; }
+  section { margin-bottom: 80px; }
+  h2 { margin-bottom: 18px; }
+  article { grid-template-columns: 1fr; gap: 34px; margin-bottom: 64px; }
+}
+/* phone: the portrait below the text */
+@media (max-width: 600px) {
+  .about { grid-template-columns: 1fr; gap: 24px; }
+  .portrait { --mirrored: 0; order: 0; width: min(70vw, 360px); margin-left: auto; }
+}
+@media (max-width: 385px) { h1 { --px: 3px; } h2 { --px: 2px; } }
